@@ -1,0 +1,8 @@
+输入五个字母，输出120种（5*4*3*2*1）组合（有序）。
+
+import itertools
+zuhe=itertools.permutations(['e','e','h','r','t'],5)
+for x in zuhe:
+	print(''.join(x))
+
+第一次提高：
