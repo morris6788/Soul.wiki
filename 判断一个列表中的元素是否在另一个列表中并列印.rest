@@ -1,13 +1,20 @@
 方法一：
 
 a = [1,2,3]
+
 b = [2,3,4,5]
+
 inter = [i for i in a if i in b]
+
 print(inter)
+
 
 方法二：
 
 a = [1,2,3]
+
 b = [2,3,4,5]
+
 inter = list(set(a).intersection(set(b)))
+
 print(inter)
