@@ -15,4 +15,9 @@ for x in zuhe:
 ...     f.read()
 'safdklwsklf'
 
-下一步：
+读入文件：
+with open('/path/to/file', 'r') as f:
+    print(f.read())
+以及
+for line in f.readlines():
+    print(line.strip()) # 把末尾的'\n'删掉
