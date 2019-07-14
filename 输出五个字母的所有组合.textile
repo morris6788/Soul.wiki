@@ -12,5 +12,5 @@ for x in zuhe:
 
 cont:
 a=list(zuhe)     #将zuhe转换为list
-print（a[1])
+print（a[ 1 ])
 返回 ('e','e','h','t','r')
