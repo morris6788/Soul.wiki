@@ -17,3 +17,45 @@
 
 >>> for line in f.readlines():
     print(line.strip()) # 把末尾的'\n'删掉
+
+********************************************************************************
+
+Python 读取文件首行多了"\ufeff"字符串
+2018年08月25日 10:37:44 wozaizhe.55 阅读数 1965
+问题背景：
+
+python读取B.txt文件时，控制台打印首行正常，但是若是用首行内容打开文本的话，就会报错：
+
+Traceback (most recent call last):
+﻿A
+  File "E:/python project/multiProcess/test.py", line 32, in <module>
+    with open("%s.txt" % line, 'r', encoding='utf-8') as f1:
+FileNotFoundError: [Errno 2] No such file or directory: '\ufeffA.txt'
+要打开的路径比预期A.txt多了一串字符"\ufeff", 显然无法正确打开文件.
+
+解决方案：
+
+在读取B.txt 时,指定编码方式为 "utf-8-sig"即可 如下：
+
+with open("B.txt", 'r', encoding='utf-8-sig') as f:
+    line = f.readline()[0:-1]  #去掉末尾换行符
+    print(line)
+    with open("%s.txt" % line, 'r', encoding='utf-8') as f1:
+        print(f1.readline())
+    f1.close()
+f.close()
+这样 f1 便可以正常打开,并输出第一行内容。
+
+延伸：
+
+首行出现的”\ufeff“叫BOM("ByteOrder Mark")用来声明该文件的编码信息.
+
+”utf-8“ 是以字节为编码单元,它的字节顺序在所有系统中都是一样的,没有字节序问题,因此它不需要BOM,所以当用"utf-8"编码方式读取带有BOM的文件时,它会把BOM当做是文件内容来处理, 也就会发生类似上边的错误.
+
+"uft-8-sig"中sig全拼为 signature 也就是"带有签名的utf-8", 因此"utf-8-sig"读取带有BOM的"utf-8文件时"会把BOM单独处理,与文本内容隔离开,也是我们期望的结果.
+
+参考文献:
+
+https://blog.csdn.net/vernice/article/details/46873169
+
+https://blog.csdn.net/dumeichen/article/details/42124121
